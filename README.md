@@ -1,7 +1,7 @@
 <!-- BEGIN ZUKU OFFICIAL BRAND -->
 <!-- markdownlint-disable MD033 MD041 -->
 <p align="center">
-  <a href="https://docs.zuzunza.com/">
+  <a href="https://zuku.kr/">
     <picture>
       <source media="(prefers-color-scheme: dark)"
         srcset="docs/branding/zuku-logo-dark.png">
@@ -14,9 +14,21 @@
 <!-- markdownlint-enable MD033 MD041 -->
 <!-- END ZUKU OFFICIAL BRAND -->
 
-# ZUKU API and game skills
+<!-- markdownlint-disable MD013 MD033 -->
+<p align="center">
+  <a href="https://zuku.kr/w/updates"><img alt="ZUKU engine: Shizuku III" src="https://img.shields.io/badge/ZUKU-Shizuku%20III-00BCF2"></a>
+  <img alt="CoreEngine XP" src="https://img.shields.io/badge/CoreEngine-XP-EC008C">
+  <a href="CHANGELOG.md"><img alt="Version v27.26102701" src="https://img.shields.io/badge/version-v27.26102701-FFD600"></a>
+</p>
+<p align="center">
+  <a href="https://zuku.kr/">ZUKU</a> ·
+  <a href="https://docs.zuzunza.com/en/">Developer docs</a> ·
+  <a href="https://zuku.kr/w/updates">Updates</a> ·
+  <a href="https://github.com/zukuapp/.github/blob/main/docs/repository-map.en.md">Repositories</a>
+</p>
+<!-- markdownlint-enable MD013 MD033 -->
 
-![version](https://img.shields.io/badge/version-v27.26102701-informational)
+# ZUKU API and game skills
 
 ## Overview
 
@@ -54,7 +66,7 @@ python3 skills/zuku-public-api/scripts/check_public_content.py cnt_e03f90d34e1a4
 
 Output shape: `{"status":200,"id":"cnt_...","category":"jump","type":"game","title":"..."}`.
 
-API reference: [ZUKU API docs](https://www.zuzunza.com/docs/api). Live docs and the project's pinned engine version take precedence over the examples.
+API reference: [ZUKU API docs](https://docs.zuzunza.com/en/authentication/). Live docs and the project's pinned engine version take precedence over the examples.
 
 ## Contribute
 
