@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>달의 정원</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdf85;--paper:#f4f2ff;--lav:#c0bdee}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:var(--paper);
+ background:radial-gradient(ellipse at 50% 105%,#45396b 0,transparent 64%),linear-gradient(#10132d,#211f47);
+ font:600 16px/1.45 system-ui,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;
+ background:radial-gradient(1px 1px at 9% 70%,white,transparent) 0 0/61px 79px,
+ radial-gradient(1.6px 1.6px at 89% 30%,#ffe4b1,transparent) 0 0/137px 121px,
+ radial-gradient(1px 1px at 44% 10%,white,transparent) 0 0/97px 81px}
+main{position:relative;display:grid;width:min(91vw,390px,calc(100vh - 222px));width:min(91vw,390px,calc(100dvh - 222px));min-width:min(91vw,220px);gap:14px;padding:14px 0}
+header{text-align:center}
+h1{margin:0;font-size:clamp(26px,6vw,36px);letter-spacing:-.05em;line-height:1.3}
+h1 span{display:inline-block;color:var(--gold);font-size:.56em;vertical-align:middle;margin:0 .6em}
+p{font-size:14px;margin:7px 0 0;color:var(--lav);font-weight:500}
+b{color:var(--gold)}
+#stats,footer{display:flex;gap:10px;align-items:center}
+#stats{justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums;padding:0 3px}
+#board{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:30px;background:#141531;box-shadow:0 16px 40px #0e0b2536,inset 0 0 0 1px #918de24a}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;border:0;background:#383763;outline-offset:3px}
+button:focus-visible{outline:2px solid white}
+button:active{transform:scale(.96)}
+#board button{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:21%;padding:0;
+ background:linear-gradient(150deg,#303463,#242652);box-shadow:inset 0 1px 0 #fff2}
+#board button:before,#board button:after{content:"";position:absolute;inset:21%;width:58%;height:58%;border-radius:50%;transition:opacity .2s,transform .22s}
+#board button:before{background:radial-gradient(circle at 35% 34%,#ffedaa 0 7%,transparent 8%),radial-gradient(circle at 65% 71%,#f7cb76 0 10%,transparent 11%),radial-gradient(circle at 72% 53%,#f7cb76 0 4%,transparent 5%),linear-gradient(135deg,#fff9c7,#ffc860);box-shadow:0 0 22px #ffc35864;opacity:0;transform:scale(.7)}
+#board button:after{background:#b9b8ff;--cut:radial-gradient(circle closest-side at 66% 35%,transparent 122%,#000 125%);-webkit-mask:var(--cut);mask:var(--cut);transform:rotate(-12deg)}
+#board button[aria-pressed=true]{background:linear-gradient(145deg,#514261,#38315d)}
+#board button[aria-pressed=true]:before{opacity:1;transform:scale(1)}
+#board button[aria-pressed=true]:after{opacity:0;transform:rotate(26deg)}
+#board .hint{outline:3px dashed var(--gold);outline-offset:-5px}
+footer button{border-radius:16px;font-size:15px;height:46px;flex:1;box-shadow:inset 0 1px 0 #fff2}
+button.primary{background:var(--gold);color:#2c2045;font-weight:800}
+#board.solved button{cursor:default}
+.solved button:before{animation:glow .6s}
+@keyframes glow{50%{transform:scale(1.18);filter:brightness(1.2)}}
+@media(hover:hover){button:hover{filter:brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){button:before,button:after{transition:none!important;animation:none!important}}
+@media(max-height:560px){main{gap:9px;padding:8px 0}h1{font-size:24px}p{margin-top:4px;font-size:13px}#board{padding:7px;gap:5px;border-radius:18px}}
+@media(max-height:500px) and (min-aspect-ratio: 6/5){
+ main{width:min(94vw,680px);grid-template-columns:1fr min(48vw,90vh,350px);grid-template-rows:auto auto auto;align-items:center;align-content:center;gap:15px 20px}
+ #board{grid-column:2;grid-row:1/4}header{align-self:end}footer{align-self:start}#stats{align-self:center}h1 span{margin:0 .3em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><span aria-hidden="true">✦</span>달의 정원<span aria-hidden="true">✦</span></h1>
+<p>달을 누르면 상하좌우의 달도 바뀌어요.<br>아홉 개 모두 <b>보름달</b>로 만들어 보세요.</p>
+</header>
+<div id="stats"><b id="night"></b><span id="moves" role="status"></span></div>
+<div id="board" role="group" aria-label="달 아홉 개. 방향키로 이동하고 스페이스 키로 선택"></div>
+<footer>
+<button id="reset">다시 하기</button>
+<button id="action" class="primary">힌트</button>
+</footer>
+</main>
+<script>
+'use strict';
+// Each set bit is a move from the solved board. Use a nonzero mask below 512 per level.
+const levels = [16, 68, 73, 165, 410, 341];
+const byId = id => document.getElementById(id);
+const board = byId('board'), action = byId('action'), moves = byId('moves');
+const tiles = [], crosses = [];
+let level = 0, count, remaining;
+
+for (let i = 0; i < 9; i++) {
+  const tile = document.createElement('button');
+  let cross = 1 << i;
+  if (i >= 3) cross |= 1 << (i-3);
+  if (i < 6) cross |= 1 << (i+3);
+  if (i % 3 > 0) cross |= 1 << (i-1);
+  if (i % 3 < 2) cross |= 1 << (i+1);
+  crosses.push(cross);
+  tile.onclick = () => {
+    if (!remaining) return;
+    remaining ^= 1 << i;
+    count++;
+    render();
+    if (!remaining) action.focus();
+  };
+  tile.onkeydown = event => {
+    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-3, ArrowDown:3}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const j = i + step;
+    if (j >= 0 && j < 9 && (Math.abs(step) === 3 || (i/3|0) === (j/3|0))) tiles[j].focus();
+  };
+  board.appendChild(tile);
+  tiles.push(tile);
+}
+function render() {
+  let lit = 511;
+  crosses.forEach((cross,i) => { if (remaining & (1 << i)) lit ^= cross; });
+  tiles.forEach((tile,i) => {
+    const full = Boolean(lit & (1 << i));
+    tile.classList.remove('hint');
+    tile.setAttribute('aria-pressed', String(full));
+    tile.setAttribute('aria-label', (1+(i/3|0))+'행 '+(1+i%3)+'열 '+(full ? '보름달' : '초승달'));
+    tile.disabled = !remaining;
+  });
+  const last = level === levels.length - 1;
+  board.classList.toggle('solved', !remaining);
+  byId('night').textContent = '밤 '+(level+1)+' / '+levels.length;
+  moves.textContent = count+'회'+(remaining ? '' : last ? ' · 정원 완성!' : ' · 성공!');
+  action.textContent = remaining ? '힌트' : last ? '처음부터' : '다음 밤';
+}
+function start() {
+  count = 0;
+  remaining = levels[level];
+  render();
+}
+byId('reset').onclick = () => { start(); tiles[4].focus(); };
+action.onclick = () => {
+  if (!remaining) {
+    level = (level+1) % levels.length;
+    start();
+    tiles[4].focus();
+  } else {
+    const i = tiles.findIndex((_,i) => remaining & (1 << i));
+    tiles[i].classList.add('hint');
+    tiles[i].focus();
+  }
+};
+start();
+</script>
+</body>
+</html>

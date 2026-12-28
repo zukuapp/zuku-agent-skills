@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZUKU"
+  short_description: "게임을 만들고 직접 플레이한 뒤 ZUKU에 올려 보세요"
+  default_prompt: "$zuku-zwf 휴대폰과 PC에서 즐길 퍼즐을 만들고 ZUKU에 올릴 파일을 줘."

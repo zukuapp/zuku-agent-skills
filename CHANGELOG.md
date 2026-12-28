@@ -1,5 +1,11 @@
 # Changelog
 
+## v27.26122801 - 2026-12-28
+
+- Added 375 Korean game-development guides and the ZUKU 1.2.1 packaging skill alongside the three original guides.
+- Added 379 copyable prompt examples, topic guides and five selective install sets.
+- Added offline search, entry previews and digest checks. Engines and paid services are not bundled.
+
 ## v27.26102701 - 2026-10-27
 
 - Documentation: reorganized the README into Overview, Requirements, Install and Usage sections.
