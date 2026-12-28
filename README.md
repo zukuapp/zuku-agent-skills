@@ -72,7 +72,7 @@ python3 scripts/catalog.py install zuku-play-measure-jumps --dest "~/.codex/skil
 - 수동 설치는 원하는 `skills/이름` 폴더 전체를 복사하면 됩니다. 문서와 함께 제공되는 자료와 도구도 보존하세요.
 - 스킬은 절차와 검사 방법을 알려줍니다. 엔진, 에셋, 유료 서비스 이용권과 계정은 각자 준비합니다. 계정 연결과 업로드는 사용자가 선택한 때만 진행합니다.
 - `zuku-cli`는 Python 3.10 이상과 Node.js 22.15 이상이 필요합니다. 처음에만 공식 CLI를 내려받습니다.
-- `zuku-cli`와 `zuku-zwf`는 [ZUKU 플러그인 1.3.0](https://github.com/zukuapp/zuku-game-maker/releases/tag/v1.3.0)에도 들어 있어요. 이미 이 플러그인을 설치했다면 해당 스킬을 중복 설치할 필요가 없습니다.
+- `zuku-cli`와 `zuku-zwf`는 [ZUKU 플러그인 1.3.1](https://github.com/zukuapp/zuku-game-maker/releases/tag/v1.3.1)에도 들어 있어요. 이미 이 플러그인을 설치했다면 해당 스킬을 중복 설치할 필요가 없습니다.
 
 ## ZUKU API and game skills
 
