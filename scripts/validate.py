@@ -47,7 +47,7 @@ def validate(refresh):
     data = inventory()
     skills = data["skills"]
     actual = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
-    required = {"zuku-public-api", "zuku-game-integration", "zuku-game-accessibility", "zuku-zwf"}
+    required = {"zuku-public-api", "zuku-game-integration", "zuku-game-accessibility", "zuku-zwf", "zuku-cli"}
     require(required <= actual == set(skills), "Missing or unlisted skill")
     for key, group in data["sets"].items():
         require(group and len(group) == len(set(group)) and set(group) <= actual, key + " invalid set")

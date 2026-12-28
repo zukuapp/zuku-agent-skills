@@ -33,3 +33,11 @@ $zuku-game-integration 내 게임이 ZUKU에서만 빈 화면이 돼. 시작 파
 ```text
 $zuku-zwf 바람 방향을 읽어 씨앗을 옮기는 작은 게임을 만들어 줘. 플레이를 확인하고 .zwf로 묶어 줘. 아직 업로드하지 마.
 ```
+
+## [ZUKU CLI로 게임 만들기](../../skills/zuku-cli/SKILL.md)
+
+Use the official ZUKU CLI for ZukuJS games, AIST and ZGIS. 게임을 만들고 테스트하거나 ZIP·ZWF2로 내보내기, 기기 로그인, 초안 저장과 공개 게시, CLI 설치·진단, 로컬 Studio, 모델 및 제공자 설정에 사용한다. Use for zuku, zukujs, zukujs.json, JUMP and the ZUKU game development workflow.
+
+```text
+$zuku-cli 별빛 산책이라는 게임을 만들어 줘. 두 줄을 오가며 별을 세 개 받으면 성공이야. 편집할 파일과 검사한 ZUKU용 파일을 따로 줘. 계정에 올리지는 마.
+```

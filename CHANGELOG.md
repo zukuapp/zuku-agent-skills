@@ -1,5 +1,9 @@
 # Changelog
 
+## v27.26122802 - 2026-12-28
+
+- Added the ZUKU CLI skill, a pinned installer and a local AIST ZIP to ZWF2 export check. The publishing set includes the CLI and ZWF skills.
+
 ## v27.26122801 - 2026-12-28
 
 - Added 375 Korean game-development guides and the ZUKU 1.2.1 packaging skill alongside the three original guides.

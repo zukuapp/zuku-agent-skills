@@ -5,7 +5,7 @@
 | 주제 | Topic | 개수 |
 | --- | --- | ---: |
 | [첫 게임과 제작 기본기](topics/start.md) | Getting started | 12 |
-| [ZUKU에 올리기와 접근성](topics/publish.md) | ZUKU integration | 4 |
+| [ZUKU에 올리기와 접근성](topics/publish.md) | ZUKU integration | 5 |
 | [점프 거리·충돌·밸런스 실험](topics/play.md) | Play labs | 10 |
 | [첫 판부터 완성본까지](topics/workshop.md) | Workshop | 10 |
 | [블록 코딩과 게임 데이터](topics/block.md) | Block coding | 26 |

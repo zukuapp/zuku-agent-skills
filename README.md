@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://zuku.kr/w/updates"><img alt="ZUKU engine: Shizuku III" src="https://img.shields.io/badge/ZUKU-Shizuku%20III-00BCF2"></a>
   <img alt="CoreEngine XP" src="https://img.shields.io/badge/CoreEngine-XP-EC008C">
-  <a href="CHANGELOG.md"><img alt="Version v27.26122801" src="https://img.shields.io/badge/version-v27.26122801-FFD600"></a>
+  <a href="CHANGELOG.md"><img alt="Version v27.26122802" src="https://img.shields.io/badge/version-v27.26122802-FFD600"></a>
 </p>
 <p align="center">
   <a href="https://zuku.kr/">ZUKU</a> ·
@@ -30,7 +30,7 @@
 
 # ZUKU 게임 제작 스킬
 
-만들고 싶은 게임을 고르고, 예시 요청을 복사해 시작하세요. **379개 스킬**을 **22개 주제**로 나눴습니다. 설치 없이도 각 문서에서 작업 순서와 검증 방법을 볼 수 있어요.
+만들고 싶은 게임을 고르고, 예시 요청을 복사해 시작하세요. **380개 스킬**을 **22개 주제**로 나눴습니다. 설치 없이도 각 문서에서 작업 순서와 검증 방법을 볼 수 있어요.
 
 **[전체 스킬 찾아보기](docs/index.md)** · [압축 파일](https://github.com/zukuapp/zuku-agent-skills/releases/latest) · [ZUKU 플러그인](https://github.com/zukuapp/zuku-game-maker) · [자료 출처](docs/credits.md)
 
@@ -40,6 +40,7 @@
 | 캐릭터가 발판을 그냥 통과하는 문제 고치기 | [블록 코딩 26개](docs/topics/block.md) · [점프 거리 측정](skills/zuku-play-measure-jumps/SKILL.md) |
 | RPG의 장비와 성장을 저장하기 | [인벤토리 검사](skills/zuku-play-protect-inventory/SKILL.md) · [저장과 데이터](docs/topics/systems.md) |
 | 3D 게임의 동작과 조명 살리기 | [Blender](docs/topics/blender.md) · [재질과 공간](docs/topics/world.md) · [카메라와 최적화](docs/topics/camera.md) |
+| 게임 만들기부터 파일 검사까지 | [ZUKU CLI](skills/zuku-cli/SKILL.md) · [로컬 AIST와 내보내기](skills/zuku-cli/references/commands.md) |
 | 내 게임을 ZUKU에 올리기 | [포장과 게시](skills/zuku-zwf/SKILL.md) · [입력과 접근성](docs/topics/publish.md) |
 
 ### 한 번 써 보기
@@ -57,6 +58,7 @@ $zuku-play-measure-jumps 도토리를 배달하는 다람쥐가 첫 발판에 �
 [최신 묶음](https://github.com/zukuapp/zuku-agent-skills/releases/latest)을 풀고 `README.md`가 있는 폴더에서 실행하세요. 도구에는 Python 3.10 이상이 필요합니다. Windows에서는 `python3` 대신 `py -3`을 쓸 수 있어요.
 
 ```sh
+python3 scripts/catalog.py install zuku-cli --dest "~/.codex/skills"
 python3 scripts/catalog.py sets
 python3 scripts/catalog.py search 점프
 python3 scripts/catalog.py search --topic block
@@ -69,13 +71,16 @@ python3 scripts/catalog.py install zuku-play-measure-jumps --dest "~/.codex/skil
 - 검색과 설치는 인터넷을 쓰지 않습니다. 같은 이름의 폴더가 하나라도 있으면 복사를 시작하지 않아요. 기존 폴더를 직접 확인하고 새로 필요한 이름만 골라 주세요. 제거할 때는 설치한 폴더만 별도로 옮기고 에이전트를 다시 여세요.
 - 수동 설치는 원하는 `skills/이름` 폴더 전체를 복사하면 됩니다. 문서와 함께 제공되는 자료와 도구도 보존하세요.
 - 스킬은 절차와 검사 방법을 알려줍니다. 엔진, 에셋, 유료 서비스 이용권과 계정은 각자 준비합니다. 계정 연결과 업로드는 사용자가 선택한 때만 진행합니다.
-- `zuku-zwf`는 [ZUKU 플러그인 1.2.1](https://github.com/zukuapp/zuku-game-maker/releases/tag/v1.2.1)과 같은 도구입니다. 이미 이 플러그인을 설치했다면 해당 스킬을 중복 설치할 필요가 없습니다.
+- `zuku-cli`는 Python 3.10 이상과 Node.js 22.15 이상이 필요합니다. 처음에만 공식 CLI를 내려받습니다.
+- `zuku-cli`와 `zuku-zwf`는 [ZUKU 플러그인 1.3.0](https://github.com/zukuapp/zuku-game-maker/releases/tag/v1.3.0)에도 들어 있어요. 이미 이 플러그인을 설치했다면 해당 스킬을 중복 설치할 필요가 없습니다.
 
 ## ZUKU API and game skills
 
 ## Overview
 
-Browse [379 Agent Skills by topic](docs/index.md) or search with `python3 scripts/catalog.py search --topic godot`. The new walkthroughs and example prompts are in Korean. The following three integration guides are in English.
+[ZUKU CLI](skills/zuku-cli/SKILL.md) covers local development, AIST, game packaging, device approval and optional publishing. Its setup command downloads and verifies the official CLI. Use Python 3.10+ and Node.js 22.15+.
+
+Browse [380 Agent Skills by topic](docs/index.md) or search with `python3 scripts/catalog.py search --topic godot`. The new walkthroughs and example prompts are in Korean. The following three integration guides are in English.
 
 | Skill | Use |
 | --- | --- |

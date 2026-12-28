@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZUKU CLI"
+  short_description: "게임 만들기부터 파일 검사, 초안 저장과 공개까지"
+  default_prompt: "$zuku-cli 휴대폰으로 즐기는 게임을 만들고 파일을 검사해 줘. 내가 먼저 해 볼게."
